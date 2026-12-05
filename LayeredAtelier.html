@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layered Atelier — Tailored Cakes for Every Celebration</title>
+
+    <style>
+        /* =========================================
+           1. GLOBAL & COLOR THEME VARIABLES
+           Palette:
+           - Deep Forest: #1E312D
+           - Muted Fern: #6DA470
+           - Sage Mist: #C4D5BE
+           - Rich Antique Gold: #C89B43
+           - Champagne Gold: #E2C386
+           - Light Cream: #F6F0E6 / #FAF7F2
+           ========================================= */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #F6F0E6;
+            color: #1E312D;
+            overflow-x: hidden;
+        }
+
+
+        .toppart a {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background-color: #1E312D;
+            color: #C89B43;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            z-index: 1000;
+            text-decoration: none;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .toppart h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .logo {
+            display: block;
+            width: 65px;
+            height: auto;
+        }
+
+        nav {
+            background-color: #1E312D;
+            padding: 16px 20px;
+            width: 100%;
+            text-align: center;
+            position: fixed;
+            top: 90px;
+            left: 0;
+            z-index: 999;
+            border-top: 1px solid #E2C38640;
+
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: transform 0.3s, opacity 0.3s, visibility 0.3s;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #E2C386;
+            font-weight: bold;
+            padding: 8px 14px;
+            margin: 0 10px;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: #FAF7F2;
+        }
+
+        .header:hover nav {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        main {
+            padding: 20px;
+            margin-top: 120px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .title-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .handcraft {
+            display: inline-block;
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+            color: #1E312D;
+            background-color: #FAF7F2;
+            border: 1.5px solid #C89B43;
+            border-radius: 50px;
+            padding: 8px 22px;
+            margin-bottom: 16px;
+        }
+
+        .main-title {
+            text-align: center;
+            color: #1E312D;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            font-size: 60px;
+            line-height: 1.1;
+            margin: 10px 0;
+        }
+
+        .description {
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #426d64;
+            margin-top: 20px;
+            margin-bottom: 32px;
+            max-width: 720px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0;
+            width: 100%;
+        }
+
+        .buildCake,
+        .menu {
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background-color: #C89B43;
+            color: #1E312D;
+            padding: 14px 28px;
+            min-width: 240px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .menu {
+            background-color: #FAF7F2;
+            border: 1.5px solid #C89B43;
+        }
+
+        .buildCake p,
+        .menu p {
+            margin: 0;
+        }
+
+        .buildCake img,
+        .menu img,
+        .CustomerRating img {
+            width: 24px;
+            height: auto;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #C89B43;
+            margin: 36px auto;
+            width: 75%;
+        }
+
+
+        .Ratings {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 36px 0;
+        }
+
+        .NaturalIngredients,
+        .CustomerRating,
+        .CustomTier {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 24px;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .NaturalIngredients p:first-child,
+        .CustomerRating p:first-child,
+        .CustomTier p:first-child {
+            font-size: 32px;
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+            color: #1E312D;
+            margin: 0 0 6px 0;
+        }
+
+        .NaturalIngredients p:last-child,
+        .CustomerRating p:last-child,
+        .CustomTier p:last-child {
+            font-size: 15px;
+            color: #426d64;
+            margin: 0;
+        }
+
+        #CakeBuilder {
+            margin-top: 60px;
+            padding: 30px 20px;
+            width: 100%;
+            background-color: #FAF7F2;
+            border-radius: 24px;
+            border: 1px solid #E2C386;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #CakeBuilder .interactive {
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: #1E312D;
+            background-color: #C4D5BE;
+            border-radius: 50px;
+            padding: 6px 18px;
+            margin-bottom: 12px;
+        }
+
+        #CakeBuilder h1 {
+            text-align: center;
+            color: #1E312D;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            font-size: 42px;
+            margin: 8px 0 14px 0;
+        }
+
+        #CakeBuilder > p {
+            text-align: center;
+            font-size: 17px;
+            line-height: 1.6;
+            color: #426d64;
+            max-width: 720px;
+            margin: 0 auto 24px auto;
+        }
+
+        .Cakebuildmaker {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 100%;
+            margin-top: 20px;
+            border: 1px solid #C4D5BE;
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        .Cakebuildmaker label.steps {
+            display: block;
+            font-size: 20px;
+            color: #1E312D;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .Cakebuildmaker .choices {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .Cakebuildmaker button {
+            background-color: #F6F0E6;
+            color: #1E312D;
+            border: 1px solid #C89B43;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .cake-visual-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            min-height: 210px;
+            padding: 20px;
+            margin: 16px 0;
+            background-color: #263d38;
+            border: 1px dashed #E2C386;
+            border-radius: 16px;
+        }
+
+        .cake-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .cake-tier {
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #1E312D;
+            border: 2px solid #E2C386;
+            transition: all 0.25s ease;
+        }
+
+        .tier-top {
+            width: 110px;
+            background-color: #FAF7F2; /* Cream */
+        }
+
+        .tier-mid {
+            width: 155px;
+            background-color: #C4D5BE; /* Sage Mist */
+        }
+
+        .tier-base {
+            width: 200px;
+            background-color: #C89B43; /* Rich Antique Gold */
+        }
+
+        .cake-board {
+            width: 230px;
+            height: 10px;
+            background-color: #E2C386; /* Champagne Gold */
+            border-radius: 999px;
+            margin-top: 2px;
+        }
+
+        .cake-visual-caption {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #C4D5BE;
+            text-align: center;
+        }
+
+        .Cakebuildmaker button.active {
+            background-color: #1E312D;
+            color: #E2C386;
+            border-color: #1E312D;
+        }
+
+        .Cakebuildmaker button:hover {
+            background-color: #C4D5BE;
+        }
+
+        .SummaryCard {
+            width: 100%;
+            margin-top: 30px;
+            border: 1px solid #C89B43;
+            background-color: #1E312D;
+            color: #FAF7F2;
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        .SummaryCard h3 {
+            color: #E2C386;
+            font-family: 'Times New Roman', Times, serif;
+            margin-top: 0;
+        }
+
+        .SummaryCard .Quote {
+            background-color: #C89B43;
+            color: #1E312D;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+
+        #gallery {
+            margin-top: 60px;
+            padding: 30px 20px;
+            background-color: #FAF7F2;
+            border-radius: 24px;
+        }
+
+        #gallery h2 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #1E312D;
+            font-size: 34px;
+            margin: 6px 0 16px 0;
+        }
+
+        .filter-tab {
+            background-color: #F6F0E6;
+            color: #1E312D;
+            border: 1px solid #C89B43;
+            border-radius: 50px;
+            padding: 8px 16px;
+            margin-right: 8px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            background-color: #FFFFFF;
+            border: 1px solid #C4D5BE;
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            margin-bottom: 12px;
+        }
+
+        .gallery-item h3 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #1E312D;
+            margin: 0 0 8px 0;
+        }
+
+        .gallery-item button {
+            background-color: #1E312D;
+            color: #E2C386;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #Occasions {
+            margin-top: 60px;
+            padding: 32px 24px;
+            background-color: #FAF7F2;
+            border-radius: 24px;
+            border: 1px solid #C4D5BE;
+        }
+
+        .occasions-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 28px auto;
+        }
+
+        .occasions-badge {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #1E312D;
+            background-color: #E2C386;
+            border-radius: 50px;
+            padding: 6px 16px;
+            margin-bottom: 10px;
+        }
+
+        #Occasions h2 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #1E312D;
+            font-size: 36px;
+            margin: 6px 0 12px 0;
+        }
+
+        .occasions-header p {
+            color: #426d64;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .occasions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .occasion-card {
+            background-color: #FFFFFF;
+            border: 1px solid #C4D5BE;
+            border-top: 4px solid #C89B43;
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .occasion-tag {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 12px;
+            font-weight: bold;
+            color: #1E312D;
+            background-color: #C4D5BE;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+        }
+
+        .occasion-card h3 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #1E312D;
+            font-size: 22px;
+            margin: 0 0 10px 0;
+        }
+
+        .occasion-card p {
+            color: #426d64;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0 0 18px 0;
+        }
+
+        .occasion-link {
+            align-self: flex-start;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            color: #1E312D;
+            background-color: #F6F0E6;
+            border: 1px solid #C89B43;
+            padding: 9px 16px;
+            border-radius: 50px;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .occasion-link:hover {
+            background-color: #C89B43;
+            color: #1E312D;
+        }
+        #AboutUs {
+            margin-top: 60px;
+            padding: 30px 24px;
+            background-color: #FAF7F2;
+            border-radius: 24px;
+            border: 1px solid #C4D5BE;
+        }
+
+        #AboutUs h1 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #1E312D;
+            font-size: 38px;
+            margin: 8px 0 16px 0;
+        }
+
+        #AboutUs p {
+            line-height: 1.7;
+            color: #426d64;
+        }
+
+        .QuoteforAboutus {
+            font-style: italic;
+            font-size: 18px;
+            color: #1E312D;
+            background-color: #F6F0E6;
+            padding: 18px;
+            border-left: 4px solid #C89B43;
+            border-radius: 8px;
+        }
+
+        #ContactUs {
+            margin-top: 60px;
+            padding: 32px 24px;
+            background-color: #1E312D;
+            color: #FAF7F2;
+            border-radius: 24px;
+            border: 1px solid #C89B43;
+        }
+
+        #ContactUs h2 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #E2C386;
+            font-size: 36px;
+            margin: 0 0 10px 0;
+        }
+
+        #ContactUs > p {
+            color: #C4D5BE;
+            margin: 0 0 24px 0;
+            line-height: 1.6;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-box {
+            flex: 1 1 260px;
+            background-color: #263d38;
+            border: 1px solid rgba(226, 195, 134, 0.45);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .contact-box h3 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            color: #E2C386;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-box a {
+            color: #FAF7F2;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .contact-box a:hover {
+            color: #C89B43;
+            text-decoration: underline;
+        }
+
+        .contact-note {
+            display: block;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #C4D5BE;
+        }
+
+        footer {
+            margin-top: 60px;
+            background-color: #1E312D;
+            color: #C4D5BE;
+            text-align: center;
+            padding: 24px 16px;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #E2C386;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="toppart">
+            <a href="LayeredAtelier.html">
+                <h1>Layered</h1>
+                <img src="images-assets/Layered Atelier Logo.png" alt="Layered Atelier Logo" class="logo">
+                <h1>Atelier</h1>
+            </a>
+        </div>
+        <nav>
+            <a href="#gallery">Products</a>
+            <a href="#CakeBuilder">Custom Cake Builder</a>
+            <a href="#Occasions">Occasions</a>
+            <a href="#AboutUs">About</a>
+            <a href="#ContactUs">Contact Us</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="title-section">
+            <div class="handcraft">Handcrafted Daily in Manila</div>
+
+            <h1 class="main-title">Tailored Cakes for<br>Every Celebration</h1>
+            <p class="description">
+                Made with European butter, organic stone-ground flour, and the finest ingredients,
+                our cakes are designed to make your special moments unforgettable. Whether it's a wedding,
+                birthday, or any other occasion, we create cakes that are as unique as your celebration.
+            </p>
+        </div>
+
+        <div class="row">
+            <a href="#CakeBuilder" class="buildCake">
+                <img src="images-assets/Layers.png" alt="Layers">
+                <p>Build Your Perfect Cake</p>
+            </a>
+
+            <a href="#gallery" class="menu">
+                <img src="images-assets/Utensils.png" alt="Utensils">
+                <p>View Our Menu</p>
+            </a>
+        </div>
+
+        <hr>
+
+        <div class="Ratings">
+            <div class="NaturalIngredients">
+                <p>100%</p>
+                <p>Natural Ingredients</p>
+            </div>
+            <div class="CustomerRating">
+                <p>4.9 Star</p>
+                <p>Customer Rating</p>
+            </div>
+            <div class="CustomTier">
+                <p>Custom</p>
+                <p>Tier &amp; Flavor Options</p>
+            </div>
+        </div>
+
+        <section id="CakeBuilder">
+            <span class="interactive">Interactive Design Studio</span>
+            <h1>Build Your Very Own Custom Cake</h1>
+            <p>
+                Choose from a variety of flavors, tiers, and designs to create a cake that is uniquely yours.
+                Our cake builder allows you to customize every detail, ensuring that your cake is a perfect reflection
+                of your celebration.
+            </p>
+
+            <div id="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images-assets/PistachioMatchaLayer.jpg">
+                    <h3>Pistachio Matcha Layer — ₱1,850</h3>
+                    <p>Matcha sponge layered with whipped pistachio praline buttercream.</p>
+                    <button type="button">Quick Order</button>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images-assets/HoneyButterCroissant.jpg">
+                    <h3>Honey Butter Croissant — ₱140</h3>
+                    <p>Laminated dough glazed with local raw wild honey.</p>
+                    <button type="button">Quick Order</button>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images-assets/CountrySourdough.jpg">
+                    <h3>Country Sourdough — ₱280</h3>
+                    <p>Slow-fermented bread with crisp crust and soft open crumb.</p>
+                    <button type="button">Quick Order</button>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images-assets/EarlGrey.jpg">
+                    <h3>Earl Grey Citrus Blossom — ₱2,100</h3>
+                    <p>Infused black tea sponge with citrus curd and delicate flowers.</p>
+                    <button type="button">Quick Order</button>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images-assets/PanauChocolat.jpg">
+                    <h3>Pain Au Chocolat — ₱160</h3>
+                    <p>Dark chocolate wrapped in golden, flaky pastry layers.</p>
+                    <button type="button">Quick Order</button>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images-assets/BriocheNanterre.jpg">
+                    <h3>Brioche Nanterre — ₱320</h3>
+                    <p>Rich butter loaf, soft and golden for toast or French toast.</p>
+                    <button type="button">Quick Order</button>
+                </div>
+            </div>
+        </section>
+
+        
+            <div class="Cakebuildmaker">
+                <div>
+                    <label class="steps">Step 1: Select Cake Size &amp; Tiers</label>
+                    <div class="choices" id="tier-options">
+                        <button type="button" data-value="1" data-price="1200" class="forTier">
+                            <strong>Single Tier</strong> — 6" (Serves 8–10)
+                        </button>
+                        <button type="button" data-value="2" data-price="2500" class="forTier">
+                            <strong>2-Tier Cake</strong> — 6" + 8" (Serves 25)
+                        </button>
+                        <button type="button" data-value="3" data-price="4200" class="forTier">
+                            <strong>3-Tier Grand</strong> — 6" + 8" + 10" (Serves 50)
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="steps">Step 2: Choose Sponge Flavor</label>
+                    <div class="choices" id="sponge-options">
+                        <button type="button" data-value="Vanilla Bean" data-extra="0" class="forSponge">Vanilla Bean</button>
+                        <button type="button" data-value="Dark Chocolate" data-extra="150" class="forSponge">Dark Chocolate (+₱150)</button>
+                        <button type="button" data-value="Pistachio Matcha" data-extra="300" class="forSponge">Pistachio Matcha (+₱300)</button>
+                        <button type="button" data-value="Earl Grey Honey" data-extra="200" class="forSponge">Earl Grey Honey (+₱200)</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="steps">Step 3: Layer Filling</label>
+                    <div class="choices" id="filling-options">
+                        <button type="button" data-value="Berry Compote" data-extra="150" class="forFilling">Berry Compote (+₱150)</button>
+                        <button type="button" data-value="Salted Caramel" data-extra="150" class="forFilling">Salted Caramel (+₱150)</button>
+                        <button type="button" data-value="Passionfruit Curd" data-extra="250" class="forFilling">Passionfruit Curd (+₱250)</button>
+                        <button type="button" data-value="Espresso Cream" data-extra="200" class="forFilling">Espresso Cream (+₱200)</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="steps">Step 4: Exterior Design &amp; Finish</label>
+                    <div class="choices" id="finish-options">
+                        <button type="button" data-value="Semi-Nude Rustic" data-extra="300" class="forFinish">
+                            <span>Semi-Nude Rustic</span>
+                            <span class="price"> (+₱300)</span>
+                        </button>
+                        <button type="button" data-value="Smooth Buttercream" data-extra="400" class="forFinish">
+                            <span>Smooth Buttercream</span>
+                            <span class="price"> (+₱400)</span>
+                        </button>
+                        <button type="button" data-value="Botanical Floral" data-extra="700" class="forFinish">
+                            <span>Botanical Fresh Floral</span>
+                            <span class="price"> (+₱700)</span>
+                        </button>
+                        <button type="button" data-value="Textured Gold Leaf" data-extra="900" class="forFinish">
+                            <span>Textured 24k Gold Leaf</span>
+                            <span class="price"> (+₱900)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <script>
+                const state = {
+                    tierValue: "1",
+                    tierLabel: '1-Tier (6")',
+                    tierPrice: 1200,
+                    sponge: "Vanilla Bean",
+                    spongeExtra: 0,
+                    filling: "Berry Compote",
+                    fillingExtra: 150,
+                    finish: "Semi-Nude Rustic",
+                    finishExtra: 300
+                };
+
+                function updateCakeBuilder() {
+                    document.getElementById("summary-tier").textContent = state.tierLabel;
+                    document.getElementById("summary-sponge").textContent = state.sponge;
+                    document.getElementById("summary-filling").textContent = state.filling;
+                    document.getElementById("summary-finish").textContent = state.finish;
+
+                    const tier2 = document.getElementById("visual-tier-2");
+                    const tier3 = document.getElementById("visual-tier-3");
+                    const tier1 = document.getElementById("visual-tier-1");
+
+                    const tiersCount = Number(state.tierValue);
+                    tier2.style.display = tiersCount >= 2 ? "flex" : "none";
+                    tier3.style.display = tiersCount >= 3 ? "flex" : "none";
+
+                    if (tiersCount === 1) {
+                        tier1.textContent = '6" Cake';
+                    } else if (tiersCount === 2) {
+                        tier1.textContent = '8" Base';
+                        tier2.textContent = '6" Top';
+                    } else {
+                        tier1.textContent = '10" Base';
+                        tier2.textContent = '8" Middle';
+                        tier3.textContent = '6" Top';
+                    }
+
+                    const finishColors = {
+                        "Semi-Nude Rustic": "#C89B43",
+                        "Smooth Buttercream": "#FAF7F2",
+                        "Botanical Floral": "#6DA470",
+                        "Textured Gold Leaf": "#E2C386"
+                    };
+                    const chosenColor = finishColors[state.finish] || "#C89B43";
+                    tier1.style.backgroundColor = chosenColor;
+                    if (tiersCount >= 2) tier2.style.backgroundColor = "#C4D5BE";
+                    if (tiersCount >= 3) tier3.style.backgroundColor = "#FAF7F2";
+
+                    document.getElementById("visual-cake-label").textContent =
+                        `${state.tierLabel} • ${state.sponge} • ${state.filling} • ${state.finish}`;
+
+                    const total = state.tierPrice + state.spongeExtra + state.fillingExtra + state.finishExtra;
+                    document.getElementById("total-price").textContent = "₱" + total.toLocaleString();
+                }
+
+                document.querySelectorAll(".forTier").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        document.querySelectorAll(".forTier").forEach((b) => b.classList.remove("active"));
+                        btn.classList.add("active");
+                        state.tierValue = btn.dataset.value;
+                        state.tierPrice = Number(btn.dataset.price);
+                        state.tierLabel = btn.querySelector("strong").textContent;
+                        updateCakeBuilder();
+                    });
+                });
+
+                document.querySelectorAll(".forSponge").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        document.querySelectorAll(".forSponge").forEach((b) => b.classList.remove("active"));
+                        btn.classList.add("active");
+                        state.sponge = btn.dataset.value;
+                        state.spongeExtra = Number(btn.dataset.extra);
+                        updateCakeBuilder();
+                    });
+                });
+
+                document.querySelectorAll(".forFilling").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        document.querySelectorAll(".forFilling").forEach((b) => b.classList.remove("active"));
+                        btn.classList.add("active");
+                        state.filling = btn.dataset.value;
+                        state.fillingExtra = Number(btn.dataset.extra);
+                        updateCakeBuilder();
+                    });
+                });
+
+                document.querySelectorAll(".forFinish").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        document.querySelectorAll(".forFinish").forEach((b) => b.classList.remove("active"));
+                        btn.classList.add("active");
+                        state.finish = btn.dataset.value;
+                        state.finishExtra = Number(btn.dataset.extra);
+                        updateCakeBuilder();
+                    });
+                });
+
+                updateCakeBuilder();
+            </script>
+            <div class="SummaryCard">
+                <h3>Order Summary</h3>
+                <p>Structure: <strong id="summary-tier">1-Tier (6")</strong></p>
+                <p>Sponge Flavor: <strong id="summary-sponge">Vanilla Bean</strong></p>
+                <p>Layer Filling: <strong id="summary-filling">Berry Compote</strong></p>
+                <p>Design Finish: <strong id="summary-finish">Semi-Nude Rustic</strong></p>
+
+                <div class="cake-visual-box">
+                    <div class="cake-stack">
+                        <div id="visual-tier-3" class="cake-tier tier-top" style="display: none;">6" Top</div>
+                        <div id="visual-tier-2" class="cake-tier tier-mid" style="display: none;">8" Middle</div>
+                        <div id="visual-tier-1" class="cake-tier tier-base">6" Base</div>
+                    </div>
+                    <div class="cake-board"></div>
+                    <p id="visual-cake-label" class="cake-visual-caption">
+                        1-Tier • Vanilla Bean • Berry Compote • Semi-Nude Rustic
+                    </p>
+                </div>
+
+                <p>Estimated Total: <strong id="total-price">₱1,950</strong> (Lead time: 3–5 days advance notice required)</p>
+                <button type="button" onclick="alert('Quote request sent! We will reach out shortly.')" class="Quote">
+                    Request Custom Quote
+                </button>
+            </div>
+        </section>
+
+        <section id="Occasions">
+            <div class="occasions-header">
+                <span class="occasions-badge">Celebrations &amp; Gatherings</span>
+                <h2>Cakes &amp; Pastries for Every Occasion</h2>
+                <p>
+                    From intimate family milestones to grand celebrations, we craft tailored cakes,
+                    pastry boxes, and bread platters made to match your theme and guest count.
+                </p>
+            </div>
+
+            <div class="occasions-grid">
+                <div class="occasion-card">
+                    <div>
+                        <span class="occasion-tag">Milestones</span>
+                        <h3>Birthdays</h3>
+                        <p>
+                            Custom single- or multi-tier cakes with playful or minimalist finishes,
+                            paired with crowd-favorite flavors like Vanilla Bean and Pistachio Matcha.
+                        </p>
+                    </div>
+                    <a href="#CakeBuilder" class="occasion-link">Customize Birthday Cake</a>
+                </div>
+                    <div class="occasion-card">
+                    <div>
+                        <span class="occasion-tag">Grand Tiered</span>
+                        <h3>Weddings &amp; Engagements</h3>
+                        <p>
+                            Elegant multi-tier centerpieced cakes finished in smooth buttercream,
+                            fresh botanical florals, or delicate gold leaf accents.
+                        </p>
+                    </div>
+                    <a href="#ContactUs" class="occasion-link">Inquire for Weddings</a>
+                </div>
+                <div class="occasion-card">
+                    <div>
+                        <span class="occasion-tag">Events &amp; Teams</span>
+                        <h3>Corporate &amp; Gatherings</h3>
+                        <p>
+                            Assorted croissant and pastry boxes, artisanal sourdough loaves, and
+                            branded celebration cakes for office launches and brunches.
+                        </p>
+                    </div>
+                    <a href="#gallery" class="occasion-link">Browse Bakehouse Menu</a>
+                </div>
+
+                <div class="occasion-card">
+                    <div>
+                        <span class="occasion-tag">Intimate</span>
+                        <h3>Anniversaries &amp; Baptisms</h3>
+                        <p>
+                            Refined, thoughtfully proportioned cakes and dessert tables designed
+                            for warm family gatherings and meaningful keepsake moments.
+                        </p>
+                    </div>
+                    <a href="#CakeBuilder" class="occasion-link">Start Your Design</a>
+                </div>
+        </section>
+
+        <section id="AboutUs">
+            <p class="QuoteforAboutus">
+                "We believe a cake is not just dessert—it is the centerpiece of life's sweetest memories, built tier by tier with patience and love."
+            </p>
+            <span>About Us</span>
+            <h1>Our Story</h1>
+            <p>
+                Founded in 2015, Layered Atelier has been dedicated to crafting exquisite cakes that
+                bring joy and sweetness to every celebration. Our passion for baking and design has
+                led us to create a wide range of cakes that cater to diverse tastes and preferences.
+                We take pride in our attention to detail and commitment to quality, ensuring that each
+                cake is a masterpiece that delights both the eyes and the palate.
+            </p>
+            <p>
+                At Layered Atelier, we believe that every celebration deserves a cake that
+                is as unique and special as the occasion itself. Our team of skilled bakers
+                and designers work tirelessly to create cakes that not only taste amazing but
+                also look stunning.
+            </p>
+        </section>
+
+        <section id="ContactUs">
+            <h2>Contact Us</h2>
+            <p>
+                Have a custom cake inquiry, event date question, or special dietary request?
+                Reach out to us directly by email or cellphone:
+            </p>
+
+            <div class="contact-grid">
+                <div class="contact-box">
+                    <h3>Email</h3>
+                    <a href="mailto:hello@layeredatelier.ph">hello@layeredatelier.ph</a>
+                    <span class="contact-note">For custom cake quotes, event orders &; inquiries</span>
+                </div>
+
+                <div class="contact-box">
+                    <h3>Cellphone Number</h3>
+                    <a href="tel:+639171234567">+63 917 123 4567</a>
+                    <span class="contact-note">Calls &; SMS/Viber — Tuesday to Sunday, 9:00 AM – 6:00 PM</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>Layered Atelier</span> — Handcrafted Cakes, Pastries &; Breads
+    </footer>
+</body>
+</html>
